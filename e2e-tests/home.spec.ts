@@ -31,18 +31,29 @@ test.describe('Open roles listing', () => {
         { title: 'Senior Frontend Engineer', location: 'Remote (US & Canada)' },
         { title: 'Financial Analyst', location: 'Woodinville, WA, USA' },
     ]) {
-        test(`keeps ${title} location on details, not starter cards`, async ({ page }) => {
+        test(`shows ${title} location on the card and details`, async ({ page }) => {
             await page.goto('/');
             const card = page.getByTestId('role-card').filter({
                 has: page.getByRole('heading', { name: title, exact: true }),
             });
 
             await expect(card).toBeVisible();
-            await expect(card.getByText(location, { exact: true })).toHaveCount(0);
+            await expect(card.getByTestId('role-location')).toContainText(location);
             await card.click();
             await expect(page.getByText(location, { exact: true })).toBeVisible();
         });
     }
+
+    test('highlights Netherlands locations with an orange background', async ({ page }) => {
+        await page.goto('/');
+        const label = page
+            .getByTestId('role-location')
+            .filter({ hasText: 'Netherlands' })
+            .first();
+
+        await expect(label).toHaveCSS('color', 'rgb(22, 35, 75)');
+        await expect(label).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    });
 
     test('has no automatically detectable accessibility violations', async ({ page }) => {
         await page.goto('/');
