@@ -8,6 +8,11 @@ interface Props {
 }
 
 const { job } = Astro.props;
+
+const isNetherlands = /netherlands/i.test(job.location);
+const locationClasses = isNetherlands
+    ? 'border-orange-600 bg-orange-500 text-[#16234B]'
+    : 'border-[#00A4EF]/40 bg-[#00A4EF]/15 text-[#00A4EF]';
 ---
 
 <a
@@ -29,6 +34,17 @@ const { job } = Astro.props;
             <Tag color="blue" data-testid="role-department">{job.department}</Tag>
             <Tag color="slate">{job.type}</Tag>
             {job.remote && <Tag color="slate">Remote</Tag>}
+            <span
+                class:list={[
+                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium',
+                    locationClasses,
+                ]}
+                data-testid="role-location"
+            >
+                <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#FFB900]"></span>
+                <span class="sr-only">Location:</span>
+                {job.location}
+            </span>
         </div>
 
         <p class="text-slate-400 mb-4 text-sm line-clamp-3" data-testid="role-summary">
